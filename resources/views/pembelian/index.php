@@ -6,7 +6,7 @@ $summary = array_merge(
 ?>
 <div class="page-header">
     <div>
-        <h1>Pesanan Pembelian</h1>
+        <h1>Pengadaan PO</h1>
         <p class="page-subtitle">Buat PO ke pemasok. Nomor PO dibuat otomatis dan status awalnya menunggu penerimaan barang</p>
     </div>
     <div class="page-actions">
@@ -84,7 +84,7 @@ $summary = array_merge(
                             <td class="num"><?= angka($row['stok_minimum']) ?></td>
                             <td class="num strong"><?= angka($row['saran']) ?></td>
                             <td class="actions">
-                                <a href="<?= url('pembelian/create') ?>" class="btn btn-outline btn-xs"><?= icon('plus', 13) ?> Buat PO</a>
+                                <a href="<?= url('pembelian/create?barang=' . urlencode($row['kode']) . '&jumlah=' . (int) $row['saran']) ?>" class="btn btn-outline btn-xs"><?= icon('plus', 13) ?> Buat PO</a>
                             </td>
                         </tr>
                     <?php endforeach; ?>
@@ -98,7 +98,7 @@ $summary = array_merge(
     <form method="get" action="<?= url('pembelian') ?>" class="toolbar">
         <div class="search-box">
             <?= icon('search', 17) ?>
-            <input type="search" name="q" class="input" value="<?= e($filters['q']) ?>" placeholder="Cari nomor PO atau pemasok…" aria-label="Cari pesanan pembelian">
+            <input type="search" name="q" class="input" value="<?= e($filters['q']) ?>" placeholder="Cari nomor PO atau pemasok…" aria-label="Cari pengadaan PO">
         </div>
         <div class="filter-group">
             <select name="status" class="select" aria-label="Status PO" data-auto-submit>
@@ -117,7 +117,7 @@ $summary = array_merge(
     <?php if ($orders === []): ?>
         <div class="empty-state">
             <div class="empty-icon"><?= icon('clipboard', 24) ?></div>
-            <h3>Belum ada pesanan pembelian</h3>
+            <h3>Belum ada pengadaan PO</h3>
             <p><?= $filters['q'] !== '' || $filters['status'] !== 'semua' ? 'Tidak ada PO yang cocok dengan filter' : 'Buat PO pertama untuk memesan barang ke pemasok' ?></p>
             <a href="<?= url('pembelian/create') ?>" class="btn btn-primary btn-sm mt-12">Buat PO</a>
         </div>

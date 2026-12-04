@@ -131,7 +131,7 @@ $currentUser = $currentUser ?? auth_user();
                         <span class="pc-name"><?= e($product['nama']) ?></span>
                         <span class="pc-meta">
                             <span class="pc-price"><?= rupiah($product['harga_jual']) ?></span>
-                            <span class="pc-stock <?= $isLow ? 'low' : '' ?>">stok <?= angka($stock) ?></span>
+                            <span class="pc-stock <?= $isLow ? 'low' : '' ?>">stok <?= angka($stock) ?><?= $isLow && $stock > 0 ? ' · menipis' : '' ?></span>
                         </span>
                     </button>
                 <?php endforeach; ?>
@@ -170,6 +170,7 @@ $currentUser = $currentUser ?? auth_user();
                     <span class="label">Total Bayar</span>
                     <span class="value" id="cartTotal">Rp0</span>
                 </div>
+                <div id="stockWarning" class="callout red hidden mt-12" role="alert" aria-live="assertive"></div>
                 <button type="button" class="btn btn-primary btn-block cart-checkout" id="checkoutButton" disabled>
                     <?= icon('wallet', 18) ?> Bayar Sekarang
                 </button>

@@ -582,7 +582,7 @@ final class PenerimaanController extends Controller
         uasort($supplierDebts, static fn (array $a, array $b): int => $b['total'] <=> $a['total']);
 
         $this->render('penerimaan.utang', [
-            'title'         => 'Utang Dagang — Sinar Mart',
+            'title'         => 'Utang Dagang Toko — Sinar Mart',
             'debts'         => $debts,
             'summary'       => $summary,
             'supplierDebts' => $supplierDebts,

@@ -14,6 +14,10 @@ if (is_array($oldCodes) && $oldCodes !== []) {
     }
 }
 
+if ($rows === [] && !empty($prefill)) {
+    $rows = $prefill;
+}
+
 if ($rows === []) {
     $rows[] = ['kode' => '', 'jumlah' => ''];
 }
@@ -34,7 +38,7 @@ $catatan = (string) ($old['catatan'] ?? '');
 ?>
 <div class="page-header">
     <div>
-        <h1>Buat Pesanan Pembelian</h1>
+        <h1>Buat Pengadaan PO</h1>
         <p class="page-subtitle">Nomor PO dibuat otomatis. Status awalnya Menunggu Penerimaan dan langsung tercatat di log pengadaan</p>
     </div>
     <div class="page-actions">
@@ -45,7 +49,7 @@ $catatan = (string) ($old['catatan'] ?? '');
 <div class="card">
     <div class="card-header with-border">
         <div>
-            <div class="card-title">Dokumen Pesanan Pembelian</div>
+            <div class="card-title">Dokumen Pengadaan PO</div>
             <div class="card-subtitle">Pilih pemasok dan barang yang akan dipesan</div>
         </div>
         <span class="tag mono"><?= e($suggested) ?></span>
@@ -81,6 +85,50 @@ $catatan = (string) ($old['catatan'] ?? '');
 
             <div class="divider"></div>
 
+            <?php if (!empty($suggestions)): ?>
+                <div class="flex items-center justify-between gap-12 mb-12" style="flex-wrap:wrap">
+                    <div>
+                        <div class="card-title">Daftar Stok di Bawah Minimum</div>
+                        <div class="card-subtitle">Klik Tambah untuk mengisi baris pesanan otomatis sesuai jumlah saran</div>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm" id="addAllSuggestions"><?= icon('plus', 15) ?> Tambah Semua</button>
+                </div>
+
+                <div class="table-wrap mb-16">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Barang</th>
+                                <th class="num">Stok</th>
+                                <th class="num">Minimum</th>
+                                <th class="num">Saran Pesan</th>
+                                <th class="actions">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($suggestions as $suggestion): ?>
+                                <tr>
+                                    <td>
+                                        <span class="cell-main"><?= e($suggestion['nama']) ?></span>
+                                        <span class="cell-sub mono"><?= e($suggestion['kode']) ?> - <?= e($suggestion['satuan']) ?></span>
+                                    </td>
+                                    <td class="num text-danger strong"><?= angka($suggestion['stok']) ?></td>
+                                    <td class="num"><?= angka($suggestion['stok_minimum']) ?></td>
+                                    <td class="num strong"><?= angka($suggestion['saran']) ?></td>
+                                    <td class="actions">
+                                        <button type="button" class="btn btn-outline btn-xs add-suggestion"
+                                                data-kode="<?= e($suggestion['kode']) ?>"
+                                                data-jumlah="<?= (int) $suggestion['saran'] ?>">
+                                            <?= icon('plus', 13) ?> Tambah
+                                        </button>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php endif; ?>
+
             <div class="flex items-center justify-between gap-12 mb-12" style="flex-wrap:wrap">
                 <div>
                     <div class="card-title">Rincian Barang Pesanan</div>
@@ -108,7 +156,7 @@ $catatan = (string) ($old['catatan'] ?? '');
                                         <option value="">Pilih barang…</option>
                                         <?php foreach ($products as $product): ?>
                                             <option value="<?= e($product['kode']) ?>" data-price="<?= e($product['harga_beli']) ?>" <?= $row['kode'] === $product['kode'] ? 'selected' : '' ?>>
-                                                <?= e($product['nama']) ?> (<?= e($product['kode']) ?>) - stok <?= angka($product['stok']) ?>
+                                                <?= e($product['nama']) ?> (<?= e($product['kode']) ?>) - stok <?= angka($product['stok']) ?> / min <?= angka($product['stok_minimum']) ?><?= (int) $product['stok'] <= (int) $product['stok_minimum'] ? ' — di bawah minimum' : '' ?>
                                             </option>
                                         <?php endforeach; ?>
                                     </select>
@@ -134,7 +182,7 @@ $catatan = (string) ($old['catatan'] ?? '');
                             <option value="">Pilih barang…</option>
                             <?php foreach ($products as $product): ?>
                                 <option value="<?= e($product['kode']) ?>" data-price="<?= e($product['harga_beli']) ?>">
-                                    <?= e($product['nama']) ?> (<?= e($product['kode']) ?>) - stok <?= angka($product['stok']) ?>
+                                    <?= e($product['nama']) ?> (<?= e($product['kode']) ?>) - stok <?= angka($product['stok']) ?> / min <?= angka($product['stok_minimum']) ?><?= (int) $product['stok'] <= (int) $product['stok_minimum'] ? ' — di bawah minimum' : '' ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>
@@ -202,6 +250,43 @@ $catatan = (string) ($old['catatan'] ?? '');
     addButton?.addEventListener('click', () => {
         body.appendChild(template.content.cloneNode(true));
         recalc();
+    });
+
+    const createRow = () => {
+        body.appendChild(template.content.cloneNode(true));
+        return body.lastElementChild;
+    };
+
+    const addSuggestion = (code, qty) => {
+        if (!code) return;
+
+        const rows = Array.from(body.querySelectorAll('.po-item-row'));
+        const existing = rows.find((row) => row.querySelector('.po-product')?.value === code);
+        if (existing) {
+            const qtyInput = existing.querySelector('.po-qty');
+            qtyInput.value = String((Number(qtyInput.value) || 0) + qty);
+            recalc();
+            return;
+        }
+
+        let target = rows.find((row) => (row.querySelector('.po-product')?.value || '') === '');
+        if (!target) target = createRow();
+
+        target.querySelector('.po-product').value = code;
+        target.querySelector('.po-qty').value = String(qty);
+        recalc();
+    };
+
+    document.querySelectorAll('.add-suggestion').forEach((button) => {
+        button.addEventListener('click', () => {
+            addSuggestion(button.dataset.kode || '', Number(button.dataset.jumlah || 0));
+        });
+    });
+
+    document.getElementById('addAllSuggestions')?.addEventListener('click', () => {
+        document.querySelectorAll('.add-suggestion').forEach((button) => {
+            addSuggestion(button.dataset.kode || '', Number(button.dataset.jumlah || 0));
+        });
     });
 
     body.addEventListener('input', recalc);

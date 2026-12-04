@@ -276,6 +276,27 @@ h3 { font-size: 1.06rem; }
     color: var(--red);
 }
 
+.nav-link.is-locked {
+    cursor: not-allowed;
+    opacity: 0.62;
+}
+
+.nav-link.is-locked:hover {
+    background: transparent;
+    color: var(--ink-soft);
+}
+
+.nav-link.is-locked:hover svg {
+    color: var(--muted);
+}
+
+.nav-badge.muted {
+    background: var(--surface-soft);
+    color: var(--muted);
+    font-size: 0.6rem;
+    padding: 0 7px;
+}
+
 .nav-badge {
     margin-left: auto;
     min-width: 21px;

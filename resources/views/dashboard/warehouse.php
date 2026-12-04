@@ -89,6 +89,11 @@ if ($agendaRows === []) {
 <div class="dash">
     <?php require __DIR__ . '/_hero.php'; ?>
 
+    <div class="callout mt-16">
+        <?= icon('lock', 18) ?>
+        <div><strong>Akses Admin Gudang.</strong> Modul yang tersedia hanya master barang, stok, penerimaan, dan pengadaan PO pemasok. Menu Transaksi Kasir dan Laporan Laba dikunci; akses langsung ke alamat modul tersebut akan ditolak sistem.</div>
+    </div>
+
     <div class="dash-layout">
         <div class="dash-main">
             <div class="dash-panels">

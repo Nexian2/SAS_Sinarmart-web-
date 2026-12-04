@@ -24,6 +24,7 @@
     const changeValue = document.getElementById('changeValue');
     const changeBox = document.getElementById('changeBox');
     const modalError = document.getElementById('modalError');
+    const stockWarning = document.getElementById('stockWarning');
     const confirmButton = document.getElementById('confirmPayment');
     const checkoutToken = document.getElementById('checkoutToken')?.value || '';
     const csrfToken = document.getElementById('csrfToken')?.value || '';
@@ -127,13 +128,13 @@
         const stock = Number(product.stok || 0);
 
         if (stock <= 0) {
-            showModalError('Stok barang ini habis.');
+            showStockWarning(`Stok ${product.nama} habis. Barang tidak dapat ditambahkan.`);
             return;
         }
 
         if (existing) {
             if (existing.jumlah + 1 > stock) {
-                showModalError(`Stok ${product.nama} hanya ${stock}.`);
+                showStockWarning(`Stok ${product.nama} tidak cukup. Tersisa ${stock} ${product.satuan || 'unit'}.`);
                 return;
             }
             existing.jumlah += 1;
@@ -161,7 +162,7 @@
             cart.delete(kode);
         } else if (item.jumlah > item.stok) {
             item.jumlah = item.stok;
-            showModalError(`Stok ${item.nama} hanya ${item.stok}.`);
+            showStockWarning(`Stok ${item.nama} tidak cukup. Jumlah dibatasi ${item.stok} ${item.satuan || 'unit'}.`);
         }
 
         renderCart();
@@ -179,6 +180,15 @@
         modalError.textContent = message;
         modalError.classList.remove('hidden');
         window.setTimeout(() => modalError.classList.add('hidden'), 4000);
+    };
+
+    let stockWarningTimer = null;
+    const showStockWarning = (message) => {
+        if (!stockWarning) return;
+        stockWarning.textContent = message;
+        stockWarning.classList.remove('hidden');
+        if (stockWarningTimer) window.clearTimeout(stockWarningTimer);
+        stockWarningTimer = window.setTimeout(() => stockWarning.classList.add('hidden'), 6000);
     };
 
     document.querySelectorAll('.product-card').forEach((card) => {

@@ -60,7 +60,7 @@ $poId = (string) ($old['po_id'] ?? ($prefillPo['id'] ?? ''));
         <span class="icon"><?= icon('clipboard', 20) ?></span>
         <div class="body">
             <strong>Menerima PO <?= e($prefillPo['no_po']) ?> - <?= e($prefillPo['pemasok']) ?></strong>
-            <p>Rincian barang sudah diisi dari pesanan pembelian. Periksa jumlah faktur, pisahkan barang baik dan rusak, lalu simpan untuk diverifikasi pemilik</p>
+            <p>Rincian barang sudah diisi dari pengadaan PO. Periksa jumlah faktur, pisahkan barang baik dan rusak, lalu simpan untuk diverifikasi pemilik</p>
         </div>
         <?= status_badge('menunggu_penerimaan') ?>
     </div>
@@ -117,14 +117,14 @@ $poId = (string) ($old['po_id'] ?? ($prefillPo['id'] ?? ''));
                     <label class="form-label" for="status_bayar">Status Pembayaran <span class="req">*</span></label>
                     <select id="status_bayar" name="status_bayar" class="select" required>
                         <option value="tunai" <?= $statusBayar === 'tunai' ? 'selected' : '' ?>>Tunai</option>
-                        <option value="utang" <?= $statusBayar === 'utang' ? 'selected' : '' ?>>Utang / Tempo</option>
+                        <option value="utang" <?= $statusBayar === 'utang' ? 'selected' : '' ?>>Utang / Tempo (toko berutang ke pemasok)</option>
                     </select>
                 </div>
 
                 <div class="form-group span-2" id="jatuhTempoWrap">
                     <label class="form-label" for="jatuh_tempo">Jatuh Tempo <span class="req">*</span></label>
                     <input type="date" id="jatuh_tempo" name="jatuh_tempo" class="input" value="<?= e($jatuhTempo) ?>">
-                    <div class="form-hint">Isi kalau status pembayaran utang. Tempo standar 30 hari terisi otomatis</div>
+                    <div class="form-hint">Isi kalau status pembayaran Utang: tanggal toko harus melunasi ke pemasok. Tempo standar 30 hari terisi otomatis</div>
                 </div>
             </div>
 

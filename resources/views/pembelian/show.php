@@ -3,7 +3,7 @@ $isOpen = $order['status'] === 'menunggu_penerimaan';
 ?>
 <div class="page-header">
     <div>
-        <h1>Detail Pesanan Pembelian</h1>
+        <h1>Detail Pengadaan PO</h1>
         <p class="page-subtitle">
             <span class="mono strong"><?= e($order['no_po']) ?></span> - <?= e(tanggal_id($order['tanggal'])) ?> - <?= e($order['pemasok']) ?>
         </p>

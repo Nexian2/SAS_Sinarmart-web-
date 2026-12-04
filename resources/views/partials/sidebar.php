@@ -100,11 +100,11 @@ if ($role === 'pemasok') {
                     <?php if ($pendingReceipts > 0): ?><span class="nav-badge orange"><?= $pendingReceipts ?></span><?php endif; ?>
                 </a>
                 <a class="nav-link <?= nav_active('/pembelian') ?>" href="<?= url('pembelian') ?>">
-                    <?= icon('clipboard', 18) ?> Pesanan Pembelian
+                    <?= icon('clipboard', 18) ?> Pengadaan PO
                     <?php if ($pendingPurchaseOrders > 0): ?><span class="nav-badge orange"><?= $pendingPurchaseOrders ?></span><?php endif; ?>
                 </a>
                 <a class="nav-link <?= nav_active('/utang') ?>" href="<?= url('utang') ?>">
-                    <?= icon('wallet', 18) ?> Utang Dagang
+                    <?= icon('wallet', 18) ?> Utang Toko
                 </a>
                 <a class="nav-link <?= nav_active('/retur-pemasok') ?>" href="<?= url('retur-pemasok') ?>">
                     <?= icon('return', 18) ?> Retur Pemasok
@@ -149,11 +149,11 @@ if ($role === 'pemasok') {
                     <?php if ($pendingReceipts > 0): ?><span class="nav-badge orange"><?= $pendingReceipts ?></span><?php endif; ?>
                 </a>
                 <a class="nav-link <?= nav_active('/pembelian') ?>" href="<?= url('pembelian') ?>">
-                    <?= icon('clipboard', 18) ?> Pesanan Pembelian
+                    <?= icon('clipboard', 18) ?> Pengadaan PO
                     <?php if ($pendingPurchaseOrders > 0): ?><span class="nav-badge orange"><?= $pendingPurchaseOrders ?></span><?php endif; ?>
                 </a>
                 <a class="nav-link <?= nav_active('/utang') ?>" href="<?= url('utang') ?>">
-                    <?= icon('wallet', 18) ?> Utang Dagang
+                    <?= icon('wallet', 18) ?> Utang Toko
                 </a>
                 <a class="nav-link <?= nav_active('/retur-pemasok') ?>" href="<?= url('retur-pemasok') ?>">
                     <?= icon('return', 18) ?> Retur Pemasok
@@ -162,6 +162,17 @@ if ($role === 'pemasok') {
                 <a class="nav-link <?= nav_active('/pemasok') ?>" href="<?= url('pemasok') ?>">
                     <?= icon('store', 18) ?> Pemasok
                 </a>
+            </div>
+            <div class="nav-group">
+                <div class="nav-group-label">Akses Terbatas</div>
+                <span class="nav-link is-locked" title="Menu transaksi kasir hanya untuk Kasir dan Pemilik" aria-disabled="true">
+                    <?= icon('lock', 18) ?> Transaksi Kasir
+                    <span class="nav-badge muted">Terkunci</span>
+                </span>
+                <span class="nav-link is-locked" title="Laporan laba hanya untuk Pemilik" aria-disabled="true">
+                    <?= icon('lock', 18) ?> Laporan Laba
+                    <span class="nav-badge muted">Terkunci</span>
+                </span>
             </div>
             <div class="nav-group">
                 <div class="nav-group-label">Panduan</div>

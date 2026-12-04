@@ -10,7 +10,7 @@ $canManage = in_array($currentUser['peran'] ?? null, ['pemilik', 'admin_gudang']
     </div>
     <?php if ($canManage): ?>
         <div class="page-actions">
-            <a href="<?= url('utang') ?>" class="btn btn-outline"><?= icon('wallet', 16) ?> Utang Dagang</a>
+            <a href="<?= url('utang') ?>" class="btn btn-outline"><?= icon('wallet', 16) ?> Utang Toko</a>
             <a href="<?= url('retur-pemasok') ?>" class="btn btn-outline"><?= icon('return', 16) ?> Retur Pemasok</a>
             <a href="<?= url('penerimaan/create') ?>" class="btn btn-primary"><?= icon('plus', 17) ?> Catat Penerimaan</a>
         </div>

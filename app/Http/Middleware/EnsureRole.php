@@ -19,7 +19,16 @@ final class EnsureRole
         }
 
         if ($roles !== [] && !Auth::hasRole(...$roles)) {
-            View::render('errors.403', ['title' => 'Akses Ditolak'], 'app', 403);
+            $labels = array_map(static fn (string $role): string => role_label($role), $roles);
+            $allowed = count($labels) > 1
+                ? implode(', ', array_slice($labels, 0, -1)) . ' atau ' . end($labels)
+                : ($labels[0] ?? 'pengguna berwenang');
+
+            View::render('errors.403', [
+                'title'   => 'Akses Ditolak',
+                'message' => 'Akun ' . role_label(Auth::role()) . ' tidak memiliki akses ke modul ini. '
+                    . 'Modul ini hanya dapat diakses oleh ' . $allowed . '.',
+            ], 'app', 403);
         }
 
         return $next($request);

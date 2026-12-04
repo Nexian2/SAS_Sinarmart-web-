@@ -18,12 +18,12 @@ $badgeForDays = static function (?int $days): array {
 ?>
 <div class="page-header">
     <div>
-        <h1>Utang Dagang</h1>
-        <p class="page-subtitle">Daftar utang per pemasok, tanggal jatuh tempo, dan pelunasan faktur pengadaan</p>
+        <h1>Utang Dagang Toko</h1>
+        <p class="page-subtitle">Daftar utang <strong>Sinar Mart (toko) kepada pemasok</strong>, tanggal jatuh tempo, dan pelunasan faktur pengadaan</p>
     </div>
     <div class="page-actions">
         <a href="<?= url('penerimaan') ?>" class="btn btn-outline"><?= icon('truck', 16) ?> Penerimaan</a>
-        <a href="<?= url('pembelian') ?>" class="btn btn-outline"><?= icon('clipboard', 16) ?> Pesanan Pembelian</a>
+        <a href="<?= url('pembelian') ?>" class="btn btn-outline"><?= icon('clipboard', 16) ?> Pengadaan PO</a>
     </div>
 </div>
 
@@ -33,9 +33,9 @@ $badgeForDays = static function (?int $days): array {
             <div class="stat-icon orange"><?= icon('wallet', 21) ?></div>
             <span class="tag orange">Utang</span>
         </div>
-        <div class="stat-label">Total Utang Belum Lunas</div>
+        <div class="stat-label">Total Utang Toko Belum Lunas</div>
         <div class="stat-value smaller"><?= rupiah($summary['total_utang']) ?></div>
-        <div class="stat-meta"><?= angka($summary['jumlah_belum']) ?> faktur berjalan</div>
+        <div class="stat-meta"><?= angka($summary['jumlah_belum']) ?> faktur berjalan ke pemasok</div>
     </div>
     <div class="stat-card">
         <div class="stat-top">
@@ -70,8 +70,8 @@ $badgeForDays = static function (?int $days): array {
     <div class="card mb-20">
         <div class="card-header with-border">
             <div>
-                <div class="card-title">Kartu Utang Dagang Pemasok</div>
-                <div class="card-subtitle">Akumulasi utang berjalan per pemasok</div>
+                <div class="card-title">Kartu Utang Toko per Pemasok</div>
+                <div class="card-subtitle">Akumulasi kewajiban Sinar Mart kepada tiap pemasok</div>
             </div>
             <span class="badge badge-orange"><?= angka(count($supplierDebts)) ?> pemasok</span>
         </div>
@@ -180,5 +180,5 @@ $badgeForDays = static function (?int $days): array {
 
 <div class="callout mt-20">
     <?= icon('info', 18) ?>
-    <div>Jatuh tempo tercatat saat admin gudang memilih pembayaran Utang / Tempo di faktur penerimaan. Pelunasan disimpan di jejak perubahan</div>
+    <div><strong>Arah utang:</strong> Sinar Mart (toko) berutang kepada pemasok, bukan sebaliknya. Admin gudang mengelola dan melunasi utang ini. Jatuh tempo tercatat saat admin gudang memilih pembayaran Utang / Tempo di faktur penerimaan; pelunasan disimpan di jejak perubahan.</div>
 </div>

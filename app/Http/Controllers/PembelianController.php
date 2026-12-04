@@ -64,7 +64,7 @@ final class PembelianController extends Controller
         )->fetchAll();
 
         $this->render('pembelian.index', [
-            'title'       => 'Pesanan Pembelian — Sinar Mart',
+            'title'       => 'Pengadaan PO — Sinar Mart',
             'orders'      => $orders,
             'summary'     => $summary,
             'suggestions' => $suggestions,
@@ -81,12 +81,42 @@ final class PembelianController extends Controller
              FROM barang WHERE aktif = 1 ORDER BY nama ASC'
         )->fetchAll();
 
+        $suggestions = $pdo->query(
+            "SELECT kode, nama, satuan, stok, stok_minimum,
+                    GREATEST(stok_minimum * 2 - stok, 1) AS saran
+             FROM barang
+             WHERE aktif = 1 AND stok <= stok_minimum
+             ORDER BY (stok_minimum - stok) DESC, nama ASC"
+        )->fetchAll();
+
+        // P2b: buat PO langsung dari daftar stok di bawah minimum.
+        // Contoh: pembelian/create?barang=B005&jumlah=16
+        $prefill = [];
+        $prefillCode = trim((string) $this->query('barang', ''));
+        if ($prefillCode !== '') {
+            $prefillQty = (int) $this->query('jumlah', 0);
+            if ($prefillQty <= 0) {
+                foreach ($suggestions as $suggestion) {
+                    if ($suggestion['kode'] === $prefillCode) {
+                        $prefillQty = (int) $suggestion['saran'];
+                        break;
+                    }
+                }
+            }
+            $prefill[] = [
+                'kode'   => $prefillCode,
+                'jumlah' => (string) max(1, $prefillQty),
+            ];
+        }
+
         $this->render('pembelian.create', [
-            'title'     => 'Buat Pesanan Pembelian — Sinar Mart',
-            'suppliers' => $suppliers,
-            'products'  => $products,
-            'suggested' => $this->nextNumber($pdo),
-            'today'     => date('Y-m-d'),
+            'title'       => 'Buat Pengadaan PO — Sinar Mart',
+            'suppliers'   => $suppliers,
+            'products'    => $products,
+            'suggestions' => $suggestions,
+            'prefill'     => $prefill,
+            'suggested'   => $this->nextNumber($pdo),
+            'today'       => date('Y-m-d'),
         ]);
     }
 
@@ -217,7 +247,7 @@ final class PembelianController extends Controller
                 return $poId;
             });
         } catch (PDOException $exception) {
-            $this->flash('danger', 'Gagal menyimpan pesanan pembelian: ' . $this->safeMessage($exception));
+            $this->flash('danger', 'Gagal menyimpan pengadaan PO: ' . $this->safeMessage($exception));
             $this->rememberOld($_POST);
             $this->redirect('pembelian/create');
         }
@@ -270,7 +300,7 @@ final class PembelianController extends Controller
         $receipts = $statement->fetchAll();
 
         $this->render('pembelian.show', [
-            'title'      => 'Detail Pesanan Pembelian — Sinar Mart',
+            'title'      => 'Detail Pengadaan PO — Sinar Mart',
             'order'      => $order,
             'items'      => $items,
             'totalUnit'  => $totalUnit,

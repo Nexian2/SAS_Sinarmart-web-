@@ -5,7 +5,7 @@
     </div>
     <div class="page-actions">
         <a href="<?= url('penerimaan') ?>" class="btn btn-outline"><?= icon('truck', 16) ?> Penerimaan</a>
-        <a href="<?= url('pembelian') ?>" class="btn btn-outline"><?= icon('clipboard', 16) ?> Pesanan Pembelian</a>
+        <a href="<?= url('pembelian') ?>" class="btn btn-outline"><?= icon('clipboard', 16) ?> Pengadaan PO</a>
     </div>
 </div>
 
