@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Avatar perempuan tua">
+  <rect width="128" height="128" fill="#ffffff"/>
+  <g stroke="#2b2b2b" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- lengan -->
+    <path d="M17 128 L17 113 C17 105 22 100 29 99 L35 106 L33 128 Z" fill="#f0bb92"/>
+    <path d="M111 128 L111 113 C111 105 106 100 99 99 L93 106 L95 128 Z" fill="#f0bb92"/>
+
+    <!-- rok merah -->
+    <path d="M36 111 L92 111 L98 128 L30 128 Z" fill="#c71b39"/>
+    <path d="M51 113 L48 128 M64 113 L64 128 M77 113 L80 128" fill="none" stroke-width="2.4" opacity=".55"/>
+
+    <!-- blus putih -->
+    <path d="M37 112 L34 104 C36 99 42 96 52 94 L76 94 C86 96 92 99 94 104 L91 112 Z" fill="#ffffff"/>
+    <path d="M52 94 C56 99 72 99 76 94" fill="none"/>
+
+    <!-- kerah -->
+    <path d="M54 95 C56 101 62 103 64 103 C66 103 72 101 74 95 C69 99 59 99 54 95 Z" fill="#ffffff"/>
+
+    <!-- leher -->
+    <path d="M55 81 L73 81 L73 95 C68 99 60 99 55 95 Z" fill="#f0bb92"/>
+
+    <!-- rambut belakang abu-abu -->
+    <path d="M31 54 C30 25 45 12 64 12 C83 12 98 25 97 54 L97 82 C97 91 88 95 78 95 L50 95 C40 95 31 91 31 82 Z" fill="#64646c"/>
+
+    <!-- telinga -->
+    <path d="M33 52 C27 50 25 59 30 64 L35 63" fill="#f0bb92"/>
+    <path d="M95 52 C101 50 103 59 98 64 L93 63" fill="#f0bb92"/>
+
+    <!-- anting mutiara -->
+    <circle cx="30" cy="69" r="3" fill="#f5f0df" stroke-width="2.2"/>
+    <circle cx="98" cy="69" r="3" fill="#f5f0df" stroke-width="2.2"/>
+
+    <!-- wajah -->
+    <ellipse cx="64" cy="54" rx="29" ry="30" fill="#f6c49b"/>
+
+    <!-- poni abu-abu -->
+    <path d="M35 47 C36 27 47 17 63 17 C80 17 91 28 93 47 C86 38 79 34 70 35 C61 36 55 40 50 46 C46 51 39 52 35 47 Z" fill="#64646c"/>
+    <path d="M46 30 C54 24 63 23 71 25" fill="none" stroke="#9a9aa2" stroke-width="2.4" opacity="1"/>
+    <path d="M82 33 C87 37 90 42 92 47" fill="none" stroke="#9a9aa2" stroke-width="2.2" opacity="1"/>
+
+    <!-- kerutan dahi -->
+    <path d="M49 38 Q56 35 64 36 M70 36 Q77 35 81 39" fill="none" stroke="#c98f68" stroke-width="1.8" opacity=".9"/>
+    <path d="M55 43 Q60 41 67 42" fill="none" stroke="#c98f68" stroke-width="1.6" opacity=".7"/>
+
+    <!-- alis -->
+    <path d="M45 48 C48 45 51 45 54 48" fill="none" stroke-width="2.4"/>
+    <path d="M74 48 C77 45 80 45 83 48" fill="none" stroke-width="2.4"/>
+
+    <!-- mata -->
+    <ellipse cx="52" cy="56" rx="2.8" ry="3.8" fill="#2b2b2b" stroke="none"/>
+    <ellipse cx="76" cy="56" rx="2.8" ry="3.8" fill="#2b2b2b" stroke="none"/>
+
+    <!-- kerutan mata -->
+    <path d="M43 53 Q40 54 38 56 M43 58 Q40 59 38 61" fill="none" stroke="#c98f68" stroke-width="1.6" opacity=".85"/>
+    <path d="M85 53 Q88 54 90 56 M85 58 Q88 59 90 61" fill="none" stroke="#c98f68" stroke-width="1.6" opacity=".85"/>
+    <path d="M48 63 Q52 64 55 63 M73 63 Q76 64 80 63" fill="none" stroke="#c98f68" stroke-width="1.5" opacity=".8"/>
+
+    <!-- hidung -->
+    <path d="M64 58 Q61 62 64 64" fill="none" stroke-width="2.2"/>
+
+    <!-- mulut -->
+    <path d="M59 67 Q64 72 69 67" fill="none" stroke-width="2.6"/>
+
+    <!-- kerutan senyum -->
+    <path d="M51 64 Q49 69 51 73 M77 64 Q79 69 77 73" fill="none" stroke="#c98f68" stroke-width="1.6" opacity=".8"/>
+  </g>
+</svg>
