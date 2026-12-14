@@ -191,7 +191,7 @@ final class PenerimaanController extends Controller
             );
             $checkPo->execute(['id' => $poId]);
             if ((int) $checkPo->fetchColumn() === 0) {
-                $errors[] = 'Pesanan pembelian tidak ditemukan atau sudah diterima';
+                $errors[] = 'Pengadaan PO tidak ditemukan atau sudah diterima';
             }
         }
 

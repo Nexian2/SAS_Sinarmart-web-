@@ -8,7 +8,7 @@ $pendingOrders = array_values(array_filter(
     <div>
         <h1>Pesanan Restok</h1>
         <p class="page-subtitle">
-            Pesanan pembelian yang ditujukan kepada
+            Pengadaan PO yang ditujukan kepada
             <strong><?= e($supplier['nama'] ?? 'pemasok Anda') ?></strong>. Hanya pesanan milik akun ini yang ditampilkan
         </p>
     </div>
@@ -73,7 +73,7 @@ $pendingOrders = array_values(array_filter(
             <div class="dash-empty">
                 <span class="dash-empty-icon"><?= icon('clipboard', 22) ?></span>
                 <strong>Belum ada pesanan restok</strong>
-                <p>Pesanan pembelian yang ditujukan ke akun pemasok ini akan tampil di sini</p>
+                <p>Pengadaan PO yang ditujukan ke akun pemasok ini akan tampil di sini</p>
             </div>
         </div>
     </div>

@@ -69,7 +69,7 @@ $taskRows = [
     ],
     [
         'icon' => 'clipboard', 'tone' => 'blue',
-        'title' => 'Pesanan restok', 'desc' => 'Pesanan pembelian yang ditujukan ke pemasok ini',
+        'title' => 'Pesanan restok', 'desc' => 'Pengadaan PO yang ditujukan ke pemasok ini',
         'badge' => $openOrderCount > 0 ? 'Perlu ditindak' : 'Selesai', 'badge_tone' => $openOrderCount > 0 ? 'warning' : 'success',
         'value' => angka($orderCount) . ' pesanan', 'percent' => $orderCount > 0 ? round((($orderCount - $openOrderCount) / $orderCount) * 100) : 100,
         'url' => url('pemasok/pesanan'),

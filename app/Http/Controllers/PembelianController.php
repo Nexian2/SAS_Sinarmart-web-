@@ -252,7 +252,7 @@ final class PembelianController extends Controller
             $this->redirect('pembelian/create');
         }
 
-        $this->flash('success', 'Pesanan pembelian berhasil dibuat dan menunggu penerimaan barang');
+        $this->flash('success', 'Pengadaan PO berhasil dibuat dan menunggu penerimaan barang');
         $this->redirect('pembelian/' . $poId);
     }
 
@@ -271,7 +271,7 @@ final class PembelianController extends Controller
         $order = $statement->fetch();
 
         if (!$order) {
-            $this->notFound('Pesanan pembelian tidak ditemukan');
+            $this->notFound('Pengadaan PO tidak ditemukan');
         }
 
         $statement = $pdo->prepare(
